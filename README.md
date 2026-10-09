@@ -4,11 +4,11 @@
 
 <p align="center">
 Check a single name across 35 TLDs instantly, or sweep thousands of candidates at once
-against the official IANA RDAP registry. Pay-as-you-go, no subscription.
+against the official IANA RDAP registry.
 </p>
 
 <p align="center">
-<a href="https://greps.net"><img alt="Live" src="https://img.shields.io/badge/live-greps.net-2ea44f?style=flat-square"></a>
+<img alt="Status" src="https://img.shields.io/badge/status-private%20%C2%B7%20self--hosted-6c757d?style=flat-square">
 <img alt="Laravel" src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white">
 <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black">
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
@@ -20,6 +20,12 @@ against the official IANA RDAP registry. Pay-as-you-go, no subscription.
 
 > **This is a public showcase of the project.** It's here to show what greps.net does — the
 > application source itself is private.
+>
+> **The hosted site is retired.** greps.net ran as a public, pay-as-you-go service; it's now a
+> private tool the author self-hosts for their own domain hunting, reachable only on their
+> network. There's no public sign-up and nothing to log into, so the links and screenshots here
+> are a record of the product rather than an invitation to try it. Billing, accounts and the
+> credit system described in earlier versions of this page were removed when it went private.
 
 ---
 
@@ -43,19 +49,20 @@ ones rise to the top.
 - **Manage the pipeline** — filter, search, sort and export (CSV / JSON); re-check any
   result via RDAP; star favorites; keep a watchlist that emails you the moment a taken
   domain frees up; and track buys and sells in a portfolio.
-- **Pay-as-you-go** — $5 = 10,000 lookups. No subscription, no card to start.
+- **Registrar integration** — syncs account balance and domain holdings from the connected
+  registrar's API, and edits live DNS records and nameservers for held domains in place.
 
 ## The scanner
 
-Pick a strategy, point it at a wordlist, choose your target TLDs, and see a live credit
-estimate before you commit.
+Pick a strategy, point it at a wordlist, choose your target TLDs, and see a live estimate of
+how big the run will be before you commit.
 
 ![The scanner](docs/screenshots/scan.png)
 
 ### Watch it run
 
 Launch a scan and every candidate streams past in real time — a fast DNS pre-check, then an
-authoritative RDAP lookup — alongside live progress, a running hit count, and credits spent.
+authoritative RDAP lookup — alongside live progress and a running hit count.
 
 ![The scanner in action](docs/screenshots/scan-live.png)
 
@@ -106,10 +113,10 @@ re-check in bulk.
   protocol, not scraped WHOIS, including registry-specific quirks (e.g. some ccTLD
   registries return an ambiguous 404 for both "reserved" and "available" — resolved by
   reading the response body, not just the status code).
-- **Concurrency-safe billing** — every credit debit runs through a single row-locked,
-  idempotent ledger. A batch of verifications takes the lock once, charges only definitive
-  available/registered verdicts, and mathematically cannot take a balance negative or
-  double-charge a retried request.
+- **Concurrency-safe billing** *(built for the public service, removed when it went private)* —
+  every credit debit ran through a single row-locked, idempotent ledger. A batch of
+  verifications took the lock once, charged only definitive available/registered verdicts, and
+  mathematically could not take a balance negative or double-charge a retried request.
 - **Real-time without a queue-per-request** — a client-driven pipeline (browser-side DNS
   pre-check → server-side RDAP verification → polled drain) paced by a token bucket tuned
   to measured verify throughput, so the live terminal streams smoothly whether the scan is
