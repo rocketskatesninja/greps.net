@@ -18,13 +18,12 @@ against the official IANA RDAP registry.
 
 ![greps.net](docs/screenshots/landing.png)
 
-> **This is a public showcase of the project.** It's here to show what greps.net does — the
-> application source itself is private.
+> **This is a public showcase of the project.** It shows what greps.net does; the
+> application source is private.
 >
-> **The site is live at [greps.net](https://greps.net).** Registration is open, but access is
-> invite-based rather than self-serve: new accounts start with 0 credits, and the team grants
-> credits directly rather than running a public pay-as-you-go checkout. The links and
-> screenshots here are a record of the product; application source stays private.
+> **The site is live at [greps.net](https://greps.net).** Anyone can register, but scanning is
+> invite-based: a new account starts with 0 credits, and credits are granted by hand rather
+> than bought through a self-serve checkout.
 
 ---
 
@@ -40,8 +39,8 @@ ones rise to the top.
 
 - **Instant check** — one name across 35 TLDs in a keystroke.
 - **Bulk scans, eight ways** — see below.
-- **39 built-in wordlists** — Nouns, Verbs, Adjectives, Animals, Colors, Gemstones,
-  Astronomy, Brand Morphemes and more — plus upload your own.
+- **41 built-in wordlists** — about 89,000 words across Nouns, Verbs, Adjectives, Animals,
+  Colors, Gemstones, Astronomy, Brand Morphemes and more — plus upload your own.
 - **Authoritative availability** — every check goes to the official IANA RDAP registry, so
   "available" actually means available.
 - **Scored & valued** — each result gets a brandability score and an estimated resale value.
@@ -102,7 +101,7 @@ re-check in bulk.
 
 ## Wordlists
 
-39 curated system lists to scan against, plus your own uploads.
+41 curated system lists to scan against, plus your own uploads.
 
 ![Wordlists](docs/screenshots/wordlists.png)
 
@@ -120,8 +119,13 @@ re-check in bulk.
   pre-check → server-side RDAP verification → polled drain) paced by a token bucket tuned
   to measured verify throughput, so the live terminal streams smoothly whether the scan is
   a hundred candidates or a hundred thousand.
-- **Built at real scale** — production inventory in the hundreds of thousands of verified
-  domains, checked across dozens of curated wordlists and all 35 supported TLDs.
+- **Built for volume** — the results pipeline (filter, bulk re-check, export) has been run
+  against more than half a million stored results, across dozens of curated wordlists and
+  all 35 supported TLDs.
+- **Locked-down front end** — every page ships a strict, nonce-based Content-Security-Policy
+  (no inline or eval'd scripts, an explicit list of outside hosts), alongside HSTS and
+  anti-framing headers. A browser test loads every page in Chrome and Firefox and reports
+  any policy violation.
 
 ## Built with
 
