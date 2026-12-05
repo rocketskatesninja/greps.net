@@ -8,7 +8,7 @@ against the official IANA RDAP registry.
 </p>
 
 <p align="center">
-<img alt="Status" src="https://img.shields.io/badge/status-private%20%C2%B7%20self--hosted-6c757d?style=flat-square">
+<img alt="Status" src="https://img.shields.io/badge/status-live%20%C2%B7%20invite--only-2f9e44?style=flat-square">
 <img alt="Laravel" src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white">
 <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black">
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
@@ -21,11 +21,10 @@ against the official IANA RDAP registry.
 > **This is a public showcase of the project.** It's here to show what greps.net does — the
 > application source itself is private.
 >
-> **The hosted site is retired.** greps.net ran as a public, pay-as-you-go service; it's now a
-> private tool the author self-hosts for their own domain hunting, reachable only on their
-> network. There's no public sign-up and nothing to log into, so the links and screenshots here
-> are a record of the product rather than an invitation to try it. Billing, accounts and the
-> credit system described in earlier versions of this page were removed when it went private.
+> **The site is live at [greps.net](https://greps.net).** Registration is open, but access is
+> invite-based rather than self-serve: new accounts start with 0 credits, and the team grants
+> credits directly rather than running a public pay-as-you-go checkout. The links and
+> screenshots here are a record of the product; application source stays private.
 
 ---
 
@@ -113,10 +112,10 @@ re-check in bulk.
   protocol, not scraped WHOIS, including registry-specific quirks (e.g. some ccTLD
   registries return an ambiguous 404 for both "reserved" and "available" — resolved by
   reading the response body, not just the status code).
-- **Concurrency-safe billing** *(built for the public service, removed when it went private)* —
-  every credit debit ran through a single row-locked, idempotent ledger. A batch of
-  verifications took the lock once, charged only definitive available/registered verdicts, and
-  mathematically could not take a balance negative or double-charge a retried request.
+- **Concurrency-safe credit ledger** — every credit debit runs through a single row-locked,
+  idempotent ledger. A batch of verifications takes the lock once, charges only definitive
+  available/registered verdicts, and mathematically cannot take a balance negative or
+  double-charge a retried request.
 - **Real-time without a queue-per-request** — a client-driven pipeline (browser-side DNS
   pre-check → server-side RDAP verification → polled drain) paced by a token bucket tuned
   to measured verify throughput, so the live terminal streams smoothly whether the scan is
